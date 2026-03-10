@@ -1,0 +1,57 @@
+<div class="container">
+
+  <div class="display-4 text-center">Cadastro de Clientes</div>
+
+  <form  [formGroup]="formGroupClient">
+   <div class="mb-3">
+      <label for="inputName" class="form-label">Nome</label>
+      <input formControlName="name" type="text" class="form-control" id="inputName">
+    </div>
+
+    <div class="mb-3">
+      <label for="inputIdade" class="form-label">Idade</label>
+      <input formControlName="idade" type="text" class="form-control" id="inputidade">
+    </div>
+
+    <div class="mb-3">
+      <label for="inputCidade" class="form-label">Cidade</label>
+      <input formControlName="cidade" type="text" class="form-control" id="inputCidade">
+    </div>
+     
+    <div class="mb-3">
+      <label for="inputTelefone" class="form-label">Telefone</label>
+      <input formControlName="telefone" type="text" class="form-control" id="inputTelefone">
+    </div>
+     
+    <div class="mb-3">
+      <label for="inputEmail" class="form-label">Email</label>
+      <input formControlName="email" type="text" class="form-control" id="inputEmail">
+    </div>
+
+    <button type="submit" (click)="save()" class="btn btn-primary w-25">Salvar</button>
+  </form>
+
+  <div class="container">
+    <h1>Tabela de Produtos</h1>
+    <table class="table">
+    <thead>
+      <th scope="col" >#</th>
+      <th scope="col" >Name</th>
+      <th scope="col" >Idade</th>
+      <th scope="col" >Cidade</th>
+      <th scope="col" >Telefone</th>
+      <th scope="col" >Email</th>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of client">
+        <th scope="row"></th>
+        <th>{{p.name}}</th>
+        <th>{{p.idade}}</th>
+        <th>{{p.cidade}}</th>
+        <th>{{p.telefone}}</th>
+        <th>{{p.email}}</th>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
