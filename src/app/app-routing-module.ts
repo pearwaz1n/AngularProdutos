@@ -9,7 +9,6 @@ const routes: Routes = [
   {path: 'product', component: ProductComponent},
   {path: 'client',  component: ClientComponent}
 ];
-
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]

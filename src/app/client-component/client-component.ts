@@ -1,17 +1,18 @@
-import { Component } from '@angular/core';
+import { client } from './../client';
+import { Component, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { client } from '../client';
+import { ClientService } from '../client-service';
 @Component({
-  selector: 'app-product',
+  selector: 'app-client',
   standalone: false,
   templateUrl: 'client-component.html',
   styleUrl: 'client-component.css',
 })
-export class ClientComponent {
+export class ClientComponent implements OnInit {
   formGroupClient: FormGroup;
-  client: client[] = [];
+  client = signal<client[]>([]);
 
-  constructor(private formBuilder: FormBuilder) {
+  constructor(private formBuilder: FormBuilder,private service: ClientService) {
 
     this.formGroupClient= formBuilder.group({
       id: [''],
@@ -22,20 +23,24 @@ export class ClientComponent {
       email: [''],
     })
   }
-
-  save() {
-    const { name, idade, cidade, telefone, email } = this.formGroupClient.value;
-    
-    this.client.push(this.formGroupClient.value);
-
-    this.formGroupClient.reset();
-
-    alert(`
-      Produtos Salvos com Sucesso!
-     
-    `)
-
-    console.log(this.client.length)
+  
+  ngOnInit(): void {
+      this.service.getAllclient().subscribe(
+          {
+              next: json => this.client.set(json)
+          }
+      );
   }
+  
+  save(){
+    this.service.save(this.formGroupClient.value).subscribe(
+     {
+       next: json => {
+          this.client.update(clients => [...clients, json]);
+          this.formGroupClient.reset();
+       }
+     }
+    );
+ }
 }
 

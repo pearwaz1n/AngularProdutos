@@ -43,7 +43,7 @@
       <th scope="col" >Email</th>
     </thead>
     <tbody>
-      <tr *ngFor="let p of client">
+      <tr *ngFor="let p of client()">
         <th scope="row"></th>
         <th>{{p.name}}</th>
         <th>{{p.idade}}</th>
